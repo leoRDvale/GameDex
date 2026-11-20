@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "502250456812",
+    "project_id": "protocolodigital-5fa5b",
+    "storage_bucket": "protocolodigital-5fa5b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:502250456812:android:de7e2f0c5a777627a347c9",
+        "android_client_info": {
+          "package_name": "br.com.leovale.gamedex"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "502250456812-ko9asco7c8u79veu53i4tc4uohphphnk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "br.com.leovale.gamedex",
+            "certificate_hash": "2ba7eb71bb4999e1effa70b74a6a68f46ef522d2"
+          }
+        },
+        {
+          "client_id": "502250456812-lsqc0eohu6tmp5ja0s2qrv0nt6tb5qtk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3tuSSzYJdE8caDjwqJInL8W7-X_A56TQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "502250456812-lsqc0eohu6tmp5ja0s2qrv0nt6tb5qtk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "502250456812-3nh2vk2rk80giqgdqo2g9k6hojf5stc3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "br.com.leovale.gamedex"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
