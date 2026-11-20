@@ -10,7 +10,7 @@ A aplicação utiliza a API IGDB para obter informações sobre os jogos, Fireba
 
 ## ✨ Funcionalidades
 
-- **Autenticação de usuários:** login integrado ao Firebase Authentication, incluindo autenticação com Google.
+- **Autenticação de usuários:** login integrado ao Firebase Authentication, incluindo autenticação com Google, e opção de criar nova conta, que também sincroniza no Firebase.
 - **Jogos populares:** exibição de jogos populares consultados por meio da IGDB.
 - **Pesquisa de jogos:** busca de títulos no catálogo da API.
 - **Detalhes dos jogos:** visualização das informações disponíveis sobre cada jogo.
