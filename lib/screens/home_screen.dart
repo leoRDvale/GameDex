@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gamedex/repositories/game_repository.dart';
-//import 'package:gamedex/services/auth_service.dart';
 import 'package:gamedex/services/igdb_service.dart';
 import 'package:gamedex/models/game.dart';
 import 'package:gamedex/screens/game_detail_screen.dart';
-//import 'package:gamedex/screens/favorites_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -36,11 +34,6 @@ class _HomeScreenState extends State<HomeScreen> {
     _searchController.dispose();
     super.dispose();
   }
-
-  // // Logout
-  // Future<void> _sair() async {
-  //   await AuthService().logout();
-  // }
 
   // Carrega os jogos armazenados no SQLite
   Future<void> _carregarJogos() async {

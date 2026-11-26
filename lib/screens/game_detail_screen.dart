@@ -32,7 +32,7 @@ class _GameDetailScreenState extends State<GameDetailScreen> {
 
   final IgdbService _igdbService = IgdbService();
 
-  //atualizado p verificar favoritos por id usuario
+  //atualizado para verificar favoritos por id usuario
 
   Future<void> _verificarFavorito() async {
     final usuario = AuthService().currentUser;
@@ -111,7 +111,7 @@ class _GameDetailScreenState extends State<GameDetailScreen> {
         return;
       }
 
-      // Se não existirem, consulta a IGDB.
+      // Se nao existirem, consulta a IGDB.
       final resultado = await _igdbService.getGameTrailers(widget.game.id);
 
       // Salva os trailers recebidos no SQLite.

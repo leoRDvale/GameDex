@@ -82,7 +82,7 @@ class FavoriteSyncService {
     }
   }
 
-  // Processa as operações pendentes da fila offline.
+  // Processa as operacoes pendentes da fila offline.
   Future<void> processarFila(String userUid) async {
     final tarefas = await _database.getPendingSync(userUid);
 
@@ -102,7 +102,7 @@ class FavoriteSyncService {
 
           final gameId = rawId.toInt();
 
-          // Busca a versão completa do jogo no SQLite.
+          // Busca a versao completa do jogo no SQLite.
           final game = await _database.getGameById(gameId);
 
           if (game == null) {
@@ -122,10 +122,8 @@ class FavoriteSyncService {
           throw FormatException('Ação desconhecida: $action');
         }
 
-        // Só remove a tarefa depois da confirmação da operação.
         await _database.removeSyncTask(id);
       } catch (e) {
-        // Mantém a tarefa na fila para uma nova tentativa.
         continue;
       }
     }

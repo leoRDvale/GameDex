@@ -42,7 +42,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
       if (!mounted) return;
 
-      //função para ir pra tela inical após cadastro
+      //funcao para ir pra tela inical após cadastro
       Navigator.of(context).pop();
 
       // Informa que a conta foi criada.
@@ -54,7 +54,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
       );
 
-      // Não precisamos navegar manualmente.
       // O AuthGate detecta o usuário autenticado.
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;

@@ -43,7 +43,7 @@ class GameRepository {
     final game = await _database.getGameById(gameId);
 
     if (game == null) {
-      // Registra a operação para processamento posterior.
+      // Registra a operacao para processar posteriomente
       await _database.addSyncTask(
         userUid: userUid,
         entity: 'favorite',
@@ -56,7 +56,7 @@ class GameRepository {
     try {
       await _favoriteSync.enviarFavorito(game, userUid);
     } catch (e) {
-      // Se falhar, mantém a operação na fila local.
+      // Se falhar, mantem na fila para executar
       await _database.addSyncTask(
         userUid: userUid,
         entity: 'favorite',

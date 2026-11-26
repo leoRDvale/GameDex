@@ -8,7 +8,7 @@ class AuthService {
   // Verifica o usuário autenticado
   User? get currentUser => _firebaseAuth.currentUser;
 
-  // Observa alterações na autenticação
+  // verifica as auteraçoes na autenticação
   Stream<User?> get authStateChanges => _firebaseAuth.authStateChanges();
 
   // Cadastro com e-mail e senha
@@ -47,7 +47,7 @@ class AuthService {
   Future<UserCredential?> loginComGoogle() async {
     final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
 
-    // Usuário cancelou a seleção da conta
+    // Usuario cancelou a seleção da conta
     if (googleUser == null) {
       return null;
     }
