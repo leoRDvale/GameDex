@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -15,7 +16,6 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _senhaController = TextEditingController();
 
-  bool _modoCadastro = false;
   bool _carregando = false;
   bool _mostrarSenha = false;
 
@@ -26,34 +26,23 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  Future<void> _autenticar() async {
+  Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
 
     setState(() => _carregando = true);
 
     try {
-      if (_modoCadastro) {
-        await _authService.cadastrar(
-          email: _emailController.text,
-          senha: _senhaController.text,
-        );
-      } else {
-        await _authService.login(
-          email: _emailController.text,
-          senha: _senhaController.text,
-        );
-      }
+      await _authService.login(
+        email: _emailController.text.trim(),
+        senha: _senhaController.text,
+      );
     } on Exception catch (e) {
       if (!mounted) return;
 
-      String mensagem = 'Não foi possível realizar a operação.';
+      String mensagem = 'Não foi possível realizar o login.';
 
-      if (e.toString().contains('email-already-in-use')) {
-        mensagem = 'Este e-mail já está cadastrado.';
-      } else if (e.toString().contains('invalid-email')) {
+      if (e.toString().contains('invalid-email')) {
         mensagem = 'Informe um e-mail válido.';
-      } else if (e.toString().contains('weak-password')) {
-        mensagem = 'A senha deve ter pelo menos 6 caracteres.';
       } else if (e.toString().contains('user-not-found') ||
           e.toString().contains('wrong-password') ||
           e.toString().contains('invalid-credential')) {
@@ -109,7 +98,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     size: 75,
                   ),
                   const SizedBox(height: 12),
-
                   const Text(
                     'GAMEDEX',
                     textAlign: TextAlign.center,
@@ -120,17 +108,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       letterSpacing: 4,
                     ),
                   ),
-
                   const SizedBox(height: 8),
-
-                  Text(
-                    _modoCadastro
-                        ? 'Crie sua conta e organize seus jogos.'
-                        : 'Entre e descubra seu próximo jogo favorito.',
+                  const Text(
+                    'Entre e descubra seu próximo jogo favorito.',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white60, fontSize: 14),
+                    style: TextStyle(color: Colors.white60, fontSize: 14),
                   ),
-
                   const SizedBox(height: 40),
 
                   TextFormField(
@@ -148,7 +131,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       return null;
                     },
                   ),
-
                   const SizedBox(height: 18),
 
                   TextFormField(
@@ -185,7 +167,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 26),
 
                   ElevatedButton(
-                    onPressed: _carregando ? null : _autenticar,
+                    onPressed: _carregando ? null : _login,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: corDestaque,
                       foregroundColor: Colors.white,
@@ -203,9 +185,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               strokeWidth: 2,
                             ),
                           )
-                        : Text(
-                            _modoCadastro ? 'CRIAR CONTA' : 'ENTRAR',
-                            style: const TextStyle(fontWeight: FontWeight.bold),
+                        : const Text(
+                            'ENTRAR',
+                            style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                   ),
 
@@ -247,15 +229,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: _carregando
                         ? null
                         : () {
-                            setState(() {
-                              _modoCadastro = !_modoCadastro;
-                            });
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const RegisterScreen(),
+                              ),
+                            );
                           },
-                    child: Text(
-                      _modoCadastro
-                          ? 'Já possui uma conta? Faça login'
-                          : 'Não possui uma conta? Cadastre-se',
-                      style: const TextStyle(color: corDestaque),
+                    child: const Text(
+                      'Não possui uma conta? Cadastre-se',
+                      style: TextStyle(color: corDestaque),
                     ),
                   ),
                 ],

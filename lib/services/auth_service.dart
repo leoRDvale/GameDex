@@ -13,13 +13,23 @@ class AuthService {
 
   // Cadastro com e-mail e senha
   Future<UserCredential> cadastrar({
+    required String nome,
     required String email,
     required String senha,
   }) async {
-    return await _firebaseAuth.createUserWithEmailAndPassword(
+    final credencial = await _firebaseAuth.createUserWithEmailAndPassword(
       email: email.trim(),
       password: senha,
     );
+
+    final usuario = credencial.user;
+
+    if (usuario != null) {
+      await usuario.updateDisplayName(nome.trim());
+      await usuario.reload();
+    }
+
+    return credencial;
   }
 
   // Login com e-mail e senha
