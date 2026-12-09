@@ -146,7 +146,7 @@ class _GameDetailScreenState extends State<GameDetailScreen> {
     }
   }
 
-  //atualizado
+  //atualizado de novo pra corrigir erro
 
   Future<void> _alternarFavorito() async {
     final usuario = AuthService().currentUser;
@@ -162,6 +162,10 @@ class _GameDetailScreenState extends State<GameDetailScreen> {
       if (favorito) {
         await _repository.removeFavorite(widget.game.id, usuario.uid);
       } else {
+        // Garante que os dados do jogo estejam no SQLite.
+        await _repository.saveGame(widget.game);
+
+        // Adiciona o favorito e tenta sincronizar com o Firebase.
         await _repository.addFavorite(widget.game.id, usuario.uid);
       }
 
@@ -190,6 +194,8 @@ class _GameDetailScreenState extends State<GameDetailScreen> {
       );
     }
   }
+
+  //trecho acima corrigido, testar antes do deploy
 
   Widget _secao(String titulo, String conteudo) {
     if (conteudo.trim().isEmpty) {
