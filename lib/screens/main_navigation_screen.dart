@@ -17,12 +17,26 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _selectedIndex = 0;
 
+  int _favoritesKey = 0;
+
   late final List<Widget> _screens = [
     const PopularScreen(),
     const HomeScreen(),
-    const FavoritesScreen(),
+    FavoritesScreen(key: ValueKey(_favoritesKey)),
     const ProfileScreen(),
   ];
+
+  void _selecionarAba(int index) {
+    setState(() {
+      if (index == 2 && _selectedIndex != 2) {
+        _favoritesKey++;
+
+        _screens[2] = FavoritesScreen(key: ValueKey(_favoritesKey));
+      }
+
+      _selectedIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,21 +45,17 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       body: IndexedStack(index: _selectedIndex, children: _screens),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
+        onTap: _selecionarAba,
         type: BottomNavigationBarType.fixed,
         backgroundColor: const Color(0xFF1E1E1E),
         selectedItemColor: const Color(0xFF8B5CF6),
         unselectedItemColor: Colors.white54,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Inicio'),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Início'),
           BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Busca'),
           BottomNavigationBarItem(
             icon: Icon(Icons.favorite),
-            label: 'Favoritss',
+            label: 'Favoritos',
           ),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Perfil'),
         ],
