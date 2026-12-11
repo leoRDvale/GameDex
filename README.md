@@ -1,5 +1,7 @@
 # 🎮 Gamedex
 
+# ▶️ Explicação do projeto em vídeo: https://www.youtube.com/watch?v=PUy3J7ebXEQ
+
 Aplicativo mobile desenvolvido em **Flutter** para consulta, pesquisa e organização de jogos eletrônicos. O Gamedex permite explorar jogos populares, pesquisar títulos, visualizar informações e manter uma coleção pessoal de favoritos sincronizada com a conta do usuário.
 
 ## 📱 Sobre o projeto
